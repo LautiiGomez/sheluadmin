@@ -14,9 +14,17 @@
   };
   var enlaces = {};
   var secciones = {};
+  var sesionActual = null;
 
   function quitarCargando() {
     document.body.classList.remove('cargando');
+  }
+
+  function iniciarModulo(nombre) {
+    var modulo = Panel[nombre];
+    if (modulo && typeof modulo.iniciar === 'function') {
+      modulo.iniciar(sesionActual);
+    }
   }
 
   function mostrarAviso(texto) {
@@ -44,10 +52,12 @@
       }
     });
     document.title = TITULOS[nombre] + ' · Panel de la agencia';
+    iniciarModulo(nombre);
   }
 
   function iniciar(sesion) {
     quitarCargando();
+    sesionActual = sesion;
 
     var usuario = document.getElementById('usuario');
     usuario.textContent = (sesion.user && sesion.user.email) || '';

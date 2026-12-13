@@ -171,7 +171,11 @@ h2 {
 
 input[type="text"],
 input[type="email"],
-input[type="password"] {
+input[type="password"],
+input[type="date"],
+input[type="datetime-local"],
+select,
+textarea {
   width: 100%;
   padding: 10px 12px;
   border: 1px solid var(--borde);
@@ -183,10 +187,19 @@ input[type="password"] {
 
 input[type="text"]:focus,
 input[type="email"]:focus,
-input[type="password"]:focus {
+input[type="password"]:focus,
+input[type="date"]:focus,
+input[type="datetime-local"]:focus,
+select:focus,
+textarea:focus {
   outline: none;
   border-color: var(--marca);
   box-shadow: var(--foco);
+}
+
+textarea {
+  min-height: 64px;
+  resize: vertical;
 }
 
 fieldset.campo {
@@ -259,6 +272,11 @@ fieldset.campo legend {
 .mensaje--ok {
   background: var(--exito-suave);
   color: var(--exito);
+}
+
+.mensaje--aviso {
+  background: #fff6e5;
+  color: #8a5a00;
 }
 
 /* Panel */
@@ -360,6 +378,209 @@ fieldset.campo legend {
   color: var(--peligro);
 }
 
+/* Calendario */
+
+.calendario-leyenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.leyenda__boton {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border: 1px solid var(--borde);
+  border-radius: 999px;
+  background: var(--superficie);
+  color: var(--texto);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.15s ease, border-color 0.15s ease;
+}
+
+.leyenda__boton:hover {
+  border-color: var(--marca);
+}
+
+.leyenda__boton:focus-visible {
+  outline: 2px solid var(--marca);
+  outline-offset: 2px;
+}
+
+.leyenda__boton[aria-pressed="false"] {
+  opacity: 0.45;
+  text-decoration: line-through;
+}
+
+.leyenda__linea {
+  display: block;
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+}
+
+.calendario {
+  padding: 16px;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  background: var(--superficie);
+}
+
+.calendario .fc {
+  font-size: 0.9rem;
+}
+
+.calendario .fc .fc-toolbar-title {
+  font-size: 1.15rem;
+  text-transform: capitalize;
+}
+
+.calendario .fc .fc-button-primary {
+  border-color: var(--marca);
+  background: var(--marca);
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.calendario .fc .fc-button-primary:hover {
+  border-color: var(--marca-fuerte);
+  background: var(--marca-fuerte);
+}
+
+.calendario .fc .fc-button-primary:disabled {
+  border-color: var(--marca);
+  background: var(--marca);
+}
+
+.calendario .fc .fc-button-primary:not(:disabled).fc-button-active,
+.calendario .fc .fc-button-primary:not(:disabled):active {
+  border-color: var(--marca-fuerte);
+  background: var(--marca-fuerte);
+}
+
+.calendario .fc .fc-col-header-cell-cushion,
+.calendario .fc .fc-daygrid-day-number {
+  color: var(--texto);
+  text-decoration: none;
+  text-transform: capitalize;
+}
+
+.calendario .fc .fc-timegrid-slot-label-cushion {
+  color: var(--texto-suave);
+}
+
+.calendario .fc .fc-event {
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.evento-contenido {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 6px;
+  overflow: hidden;
+  font-size: 0.82rem;
+  line-height: 1.3;
+}
+
+.evento-hora {
+  font-weight: 700;
+  opacity: 0.9;
+}
+
+.evento-titulo {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.evento-aviso {
+  font-size: 0.85rem;
+}
+
+.evento-hecho {
+  opacity: 0.58;
+}
+
+.evento-hecho .evento-titulo {
+  text-decoration: line-through;
+}
+
+.calendario .fc .fc-timegrid-now-indicator-line {
+  border-color: var(--acento);
+}
+
+.calendario .fc .fc-timegrid-now-indicator-arrow {
+  border-color: var(--acento);
+  border-top-color: transparent;
+  border-bottom-color: transparent;
+}
+
+/* Diálogo de tarea */
+
+.dialogo {
+  width: min(560px, calc(100vw - 32px));
+  max-height: calc(100vh - 48px);
+  padding: 0;
+  overflow: auto;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  background: var(--superficie);
+  color: var(--texto);
+  box-shadow: var(--sombra);
+}
+
+.dialogo::backdrop {
+  background: rgba(21, 32, 46, 0.45);
+}
+
+.dialogo .formulario {
+  padding: 24px;
+}
+
+.dialogo h2 {
+  margin-bottom: 4px;
+}
+
+.campo-doble {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.campo__ayuda {
+  font-weight: 400;
+  color: var(--texto-suave);
+}
+
+.dialogo__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding-top: 4px;
+}
+
+.dialogo__espacio {
+  flex: 1 1 auto;
+}
+
+.boton--peligro {
+  border-color: #f3c1bc;
+  background: var(--peligro-suave);
+  color: var(--peligro);
+}
+
+.boton--peligro:hover:not(:disabled) {
+  border-color: var(--peligro);
+}
+
 /* Mi perfil */
 
 .perfil {
@@ -440,6 +661,18 @@ fieldset.campo legend {
 @media (max-width: 520px) {
   .acceso__tarjeta {
     padding: 24px;
+  }
+
+  .campo-doble {
+    grid-template-columns: 1fr;
+  }
+
+  .calendario {
+    padding: 10px;
+  }
+
+  .calendario .fc {
+    font-size: 0.82rem;
   }
 
   .barra,

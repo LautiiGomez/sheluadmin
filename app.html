@@ -33,6 +33,84 @@
 
     <section id="calendario" class="seccion" aria-labelledby="titulo-calendario" hidden>
       <h2 id="titulo-calendario">Calendario</h2>
+
+      <div id="calendario-leyenda" class="calendario-leyenda" aria-label="Mostrar u ocultar socios"></div>
+
+      <p id="calendario-mensaje" class="mensaje" role="status" aria-live="polite" hidden></p>
+
+      <div id="calendario-grilla" class="calendario"></div>
+
+      <dialog id="dialogo-tarea" class="dialogo" aria-labelledby="titulo-dialogo-tarea">
+        <form id="formulario-tarea" class="formulario" novalidate>
+          <h2 id="titulo-dialogo-tarea">Nueva tarea</h2>
+
+          <label class="campo">
+            <span class="campo__etiqueta">Título</span>
+            <input type="text" id="tarea-titulo" maxlength="120" required>
+          </label>
+
+          <label class="campo">
+            <span class="campo__etiqueta">Descripción</span>
+            <textarea id="tarea-descripcion" rows="2"></textarea>
+          </label>
+
+          <div class="campo-doble">
+            <label class="campo">
+              <span class="campo__etiqueta">Área</span>
+              <select id="tarea-area">
+                <option value="prospección">Prospección</option>
+                <option value="clientes">Clientes</option>
+                <option value="Instagram">Instagram</option>
+                <option value="TikTok">TikTok</option>
+                <option value="sistema/web">Sistema / web</option>
+                <option value="administración">Administración</option>
+              </select>
+            </label>
+            <label class="campo">
+              <span class="campo__etiqueta">Estado</span>
+              <select id="tarea-estado">
+                <option value="pendiente">Pendiente</option>
+                <option value="en curso">En curso</option>
+                <option value="en espera">En espera</option>
+                <option value="hecho">Hecho</option>
+              </select>
+            </label>
+          </div>
+
+          <label class="campo">
+            <span class="campo__etiqueta">Responsable</span>
+            <select id="tarea-responsable"></select>
+          </label>
+
+          <div class="campo-doble">
+            <label class="campo">
+              <span class="campo__etiqueta">Inicio</span>
+              <input type="datetime-local" id="tarea-inicio" step="300" required>
+            </label>
+            <label class="campo">
+              <span class="campo__etiqueta">Fin</span>
+              <input type="datetime-local" id="tarea-fin" step="300" required>
+            </label>
+          </div>
+
+          <label class="campo">
+            <span class="campo__etiqueta">Próximo seguimiento
+              <span class="campo__ayuda">(obligatorio si el estado es En espera)</span>
+            </span>
+            <input type="date" id="tarea-seguimiento">
+          </label>
+
+          <p id="tarea-mensaje" class="mensaje" role="alert" hidden></p>
+
+          <div class="dialogo__acciones">
+            <button type="button" id="tarea-eliminar" class="boton boton--peligro" hidden>Eliminar</button>
+            <button type="button" id="tarea-completar" class="boton boton--secundario" hidden>Marcar hecha</button>
+            <span class="dialogo__espacio"></span>
+            <button type="button" id="tarea-cancelar" class="boton boton--secundario">Cancelar</button>
+            <button type="submit" class="boton boton--primario">Crear tarea</button>
+          </div>
+        </form>
+      </dialog>
     </section>
 
     <section id="pendientes" class="seccion" aria-labelledby="titulo-pendientes" hidden>
@@ -78,6 +156,8 @@
   </main>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@fullcalendar/core@6.1.15/locales/es.global.min.js"></script>
   <script src="js/config.js"></script>
   <script src="js/auth.js"></script>
   <script src="js/perfil.js"></script>
