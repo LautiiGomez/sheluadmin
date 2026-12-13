@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ingresar · Panel de la agencia</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="pagina-acceso cargando">
+  <main class="acceso">
+    <section class="tarjeta acceso__tarjeta" aria-labelledby="titulo-acceso">
+      <header class="acceso__encabezado">
+        <h1 id="titulo-acceso">Panel de la agencia</h1>
+        <p class="texto-suave">Organizá la semana del equipo.</p>
+      </header>
+
+      <div class="pestanas" role="tablist" aria-label="Ingreso y registro">
+        <button type="button" class="pestanas__boton" id="pestana-ingresar" role="tab"
+                aria-selected="true" aria-controls="panel-ingresar">Ingresar</button>
+        <button type="button" class="pestanas__boton" id="pestana-registrarse" role="tab"
+                aria-selected="false" aria-controls="panel-registrarse" tabindex="-1">Crear cuenta</button>
+      </div>
+
+      <p id="mensaje" class="mensaje" role="alert" hidden></p>
+
+      <div id="panel-ingresar" role="tabpanel" aria-labelledby="pestana-ingresar">
+        <form id="formulario-ingreso" class="formulario" novalidate>
+          <label class="campo">
+            <span class="campo__etiqueta">Correo</span>
+            <input type="email" name="correo" autocomplete="email" required>
+          </label>
+          <label class="campo">
+            <span class="campo__etiqueta">Contraseña</span>
+            <input type="password" name="contrasena" autocomplete="current-password" required>
+          </label>
+          <button type="submit" class="boton boton--primario">Ingresar</button>
+        </form>
+      </div>
+
+      <div id="panel-registrarse" role="tabpanel" aria-labelledby="pestana-registrarse" hidden>
+        <form id="formulario-registro" class="formulario" novalidate>
+          <p class="texto-suave texto-chico">
+            Solo pueden registrarse los correos autorizados por la agencia.
+          </p>
+          <label class="campo">
+            <span class="campo__etiqueta">Correo</span>
+            <input type="email" name="correo" autocomplete="email" required>
+          </label>
+          <label class="campo">
+            <span class="campo__etiqueta">Contraseña</span>
+            <input type="password" name="contrasena" autocomplete="new-password" required minlength="6">
+          </label>
+          <button type="submit" class="boton boton--primario">Crear cuenta</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      var Panel = window.Panel || {};
+      var pestanas = [
+        { boton: document.getElementById('pestana-ingresar'), panel: document.getElementById('panel-ingresar') },
+        { boton: document.getElementById('pestana-registrarse'), panel: document.getElementById('panel-registrarse') }
+      ];
+      var mensaje = document.getElementById('mensaje');
+      var formIngreso = document.getElementById('formulario-ingreso');
+      var formRegistro = document.getElementById('formulario-registro');
+
+      function quitarCargando() {
+        document.body.classList.remove('cargando');
+      }
+
+      function mostrar(texto, tipo) {
+        mensaje.textContent = texto;
+        mensaje.className = 'mensaje' + (tipo ? ' mensaje--' + tipo : '');
+        mensaje.hidden = false;
+      }
+
+      function limpiarMensaje() {
+        mensaje.textContent = '';
+        mensaje.hidden = true;
+      }
+
+      function activar(indice, enfocar) {
+        pestanas.forEach(function (pestana, i) {
+          var activa = i === indice;
+          pestana.boton.setAttribute('aria-selected', activa ? 'true' : 'false');
+          pestana.boton.tabIndex = activa ? 0 : -1;
+          pestana.panel.hidden = !activa;
+        });
+        if (enfocar) {
+          pestanas[indice].boton.focus();
+        }
+      }
+
+      pestanas.forEach(function (pestana, i) {
+        pestana.boton.addEventListener('click', function () {
+          limpiarMensaje();
+          activar(i);
+        });
+        pestana.boton.addEventListener('keydown', function (evento) {
+          if (evento.key !== 'ArrowRight' && evento.key !== 'ArrowLeft') {
+            return;
+          }
+          evento.preventDefault();
+          var siguiente = (i + (evento.key === 'ArrowRight' ? 1 : pestanas.length - 1)) % pestanas.length;
+          activar(siguiente, true);
+        });
+      });
+
+      if (!Panel.auth || !Panel.auth.configurado) {
+        quitarCargando();
+        mostrar('Falta configurar Supabase en js/config.js (URL y clave pública).', 'error');
+        [formIngreso, formRegistro].forEach(function (formulario) {
+          formulario.addEventListener('submit', function (evento) {
+            evento.preventDefault();
+          });
+        });
+        return;
+      }
+
+      Panel.auth.sesion().then(function (sesion) {
+        if (sesion) {
+          window.location.replace('app.html');
+          return;
+        }
+        quitarCargando();
+      }).catch(function () {
+        quitarCargando();
+        mostrar('No se pudo verificar la sesión. Revisá la conexión.', 'error');
+      });
+
+      function mensajeDeErrorIngreso(error) {
+        var texto = (error && error.message) || '';
+        if (/failed to fetch|networkerror|load failed/i.test(texto)) {
+          return 'No se pudo conectar. Revisá la conexión.';
+        }
+        if (error && error.status === 429) {
+          return 'Demasiados intentos seguidos. Esperá un momento y volvé a probar.';
+        }
+        if (error && error.status === 400) {
+          if (/email not confirmed/i.test(texto)) {
+            return 'La cuenta todavía no está confirmada.';
+          }
+          return 'Correo o contraseña incorrectos.';
+        }
+        return 'No se pudo ingresar: ' + texto;
+      }
+
+      function mensajeDeErrorRegistro(error) {
+        var texto = (error && error.message) || '';
+        if (/failed to fetch|networkerror|load failed/i.test(texto)) {
+          return 'No se pudo conectar. Revisá la conexión.';
+        }
+        if ((error && error.status === 500) || /database error/i.test(texto)) {
+          return 'No se pudo crear la cuenta. Verificá que el correo esté autorizado.';
+        }
+        if (/already registered|already been registered/i.test(texto) || (error && error.code === 'user_already_exists')) {
+          return 'Ese correo ya tiene una cuenta. Probá ingresar.';
+        }
+        if (/password/i.test(texto)) {
+          return 'La contraseña debe tener al menos 6 caracteres.';
+        }
+        if (/valid email|email address/i.test(texto)) {
+          return 'Ingresá un correo válido.';
+        }
+        if (error && error.status === 429) {
+          return 'Demasiados intentos seguidos. Esperá un momento y volvé a probar.';
+        }
+        return 'No se pudo crear la cuenta: ' + texto;
+      }
+
+      formIngreso.addEventListener('submit', function (evento) {
+        evento.preventDefault();
+        limpiarMensaje();
+
+        var boton = formIngreso.querySelector('button[type="submit"]');
+        var correo = formIngreso.correo.value.trim();
+        var contrasena = formIngreso.contrasena.value;
+
+        if (!correo || !contrasena) {
+          mostrar('Completá correo y contraseña.', 'error');
+          return;
+        }
+
+        boton.disabled = true;
+        Panel.auth.iniciarSesion(correo, contrasena).then(function (resultado) {
+          if (resultado.error) {
+            mostrar(mensajeDeErrorIngreso(resultado.error), 'error');
+            boton.disabled = false;
+            return;
+          }
+          window.location.replace('app.html');
+        }).catch(function () {
+          mostrar('No se pudo ingresar. Revisá la conexión.', 'error');
+          boton.disabled = false;
+        });
+      });
+
+      formRegistro.addEventListener('submit', function (evento) {
+        evento.preventDefault();
+        limpiarMensaje();
+
+        var boton = formRegistro.querySelector('button[type="submit"]');
+        var correo = formRegistro.correo.value.trim();
+        var contrasena = formRegistro.contrasena.value;
+
+        if (!correo || !contrasena) {
+          mostrar('Completá correo y contraseña.', 'error');
+          return;
+        }
+        if (contrasena.length < 6) {
+          mostrar('La contraseña debe tener al menos 6 caracteres.', 'error');
+          return;
+        }
+
+        boton.disabled = true;
+        Panel.auth.registrar(correo, contrasena).then(function (resultado) {
+          if (resultado.error) {
+            mostrar(mensajeDeErrorRegistro(resultado.error), 'error');
+            boton.disabled = false;
+            return;
+          }
+          if (resultado.data && resultado.data.session) {
+            window.location.replace('app.html');
+            return;
+          }
+          mostrar('Cuenta creada. Revisá tu correo para confirmarla.', 'ok');
+          boton.disabled = false;
+        }).catch(function () {
+          mostrar('No se pudo crear la cuenta. Revisá la conexión.', 'error');
+          boton.disabled = false;
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

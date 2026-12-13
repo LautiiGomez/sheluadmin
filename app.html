@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panel de la agencia</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="pagina-panel cargando">
+  <header class="barra">
+    <div class="barra__marca">Panel de la agencia</div>
+    <div class="barra__acciones">
+      <span id="usuario" class="usuario"></span>
+      <button id="boton-salir" type="button" class="boton boton--claro">Salir</button>
+    </div>
+  </header>
+
+  <nav class="navegacion" aria-label="Secciones">
+    <a class="navegacion__enlace" href="#inicio">Inicio</a>
+    <a class="navegacion__enlace" href="#calendario">Calendario</a>
+    <a class="navegacion__enlace" href="#pendientes">Pendientes</a>
+    <a class="navegacion__enlace" href="#prospectos">Prospectos</a>
+    <a class="navegacion__enlace" href="#resumen">Resumen</a>
+    <a class="navegacion__enlace" href="#perfil">Mi perfil</a>
+  </nav>
+
+  <div id="aviso-panel" class="aviso-config" role="alert" hidden></div>
+
+  <main id="contenido" class="contenido">
+    <section id="inicio" class="seccion" aria-labelledby="titulo-inicio" hidden>
+      <h2 id="titulo-inicio">Inicio</h2>
+    </section>
+
+    <section id="calendario" class="seccion" aria-labelledby="titulo-calendario" hidden>
+      <h2 id="titulo-calendario">Calendario</h2>
+    </section>
+
+    <section id="pendientes" class="seccion" aria-labelledby="titulo-pendientes" hidden>
+      <h2 id="titulo-pendientes">Pendientes</h2>
+    </section>
+
+    <section id="prospectos" class="seccion" aria-labelledby="titulo-prospectos" hidden>
+      <h2 id="titulo-prospectos">Prospectos</h2>
+    </section>
+
+    <section id="resumen" class="seccion" aria-labelledby="titulo-resumen" hidden>
+      <h2 id="titulo-resumen">Resumen</h2>
+    </section>
+
+    <section id="perfil" class="seccion" aria-labelledby="titulo-perfil" hidden>
+      <h2 id="titulo-perfil">Mi perfil</h2>
+
+      <div class="tarjeta perfil">
+        <form id="formulario-perfil" class="formulario" novalidate>
+          <div class="campo">
+            <span class="campo__etiqueta">Correo</span>
+            <p id="perfil-correo" class="perfil__correo"></p>
+          </div>
+
+          <label class="campo">
+            <span class="campo__etiqueta">Nombre</span>
+            <input type="text" id="perfil-nombre" name="nombre" autocomplete="name" maxlength="60" required>
+          </label>
+
+          <fieldset class="campo">
+            <legend class="campo__etiqueta">Color</legend>
+            <div id="perfil-colores" class="paleta"></div>
+          </fieldset>
+
+          <div class="perfil__acciones">
+            <button type="submit" class="boton boton--primario">Guardar</button>
+          </div>
+
+          <p id="perfil-mensaje" class="mensaje" role="status" aria-live="polite" hidden></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/perfil.js"></script>
+  <script src="js/inicio.js"></script>
+  <script src="js/calendario.js"></script>
+  <script src="js/pendientes.js"></script>
+  <script src="js/prospectos.js"></script>
+  <script src="js/resumen.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
