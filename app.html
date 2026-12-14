@@ -24,11 +24,34 @@
     <a class="navegacion__enlace" href="#perfil">Mi perfil</a>
   </nav>
 
+  <div id="aviso-tareas" class="aviso-tareas" role="status" aria-live="polite" hidden></div>
+
   <div id="aviso-panel" class="aviso-config" role="alert" hidden></div>
 
   <main id="contenido" class="contenido">
     <section id="inicio" class="seccion" aria-labelledby="titulo-inicio" hidden>
       <h2 id="titulo-inicio">Inicio</h2>
+
+      <p id="inicio-mensaje" class="mensaje" role="alert" hidden></p>
+
+      <div class="inicio-grilla">
+        <article class="tarjeta bloque">
+          <h3 class="bloque__titulo">Hoy <span id="inicio-hoy-cantidad" class="contador">0</span></h3>
+          <ul id="inicio-hoy" class="lista-tareas"></ul>
+        </article>
+
+        <article class="tarjeta bloque">
+          <h3 class="bloque__titulo">Vencidas <span id="inicio-vencidas-cantidad" class="contador">0</span></h3>
+          <ul id="inicio-vencidas" class="lista-tareas"></ul>
+        </article>
+
+        <article class="tarjeta bloque">
+          <h3 class="bloque__titulo">Seguimientos de hoy
+            <span id="inicio-seguimientos-cantidad" class="contador">0</span>
+          </h3>
+          <ul id="inicio-seguimientos" class="lista-tareas"></ul>
+        </article>
+      </div>
     </section>
 
     <section id="calendario" class="seccion" aria-labelledby="titulo-calendario" hidden>
@@ -39,82 +62,21 @@
       <p id="calendario-mensaje" class="mensaje" role="status" aria-live="polite" hidden></p>
 
       <div id="calendario-grilla" class="calendario"></div>
-
-      <dialog id="dialogo-tarea" class="dialogo" aria-labelledby="titulo-dialogo-tarea">
-        <form id="formulario-tarea" class="formulario" novalidate>
-          <h2 id="titulo-dialogo-tarea">Nueva tarea</h2>
-
-          <label class="campo">
-            <span class="campo__etiqueta">Título</span>
-            <input type="text" id="tarea-titulo" maxlength="120" required>
-          </label>
-
-          <label class="campo">
-            <span class="campo__etiqueta">Descripción</span>
-            <textarea id="tarea-descripcion" rows="2"></textarea>
-          </label>
-
-          <div class="campo-doble">
-            <label class="campo">
-              <span class="campo__etiqueta">Área</span>
-              <select id="tarea-area">
-                <option value="prospección">Prospección</option>
-                <option value="clientes">Clientes</option>
-                <option value="Instagram">Instagram</option>
-                <option value="TikTok">TikTok</option>
-                <option value="sistema/web">Sistema / web</option>
-                <option value="administración">Administración</option>
-              </select>
-            </label>
-            <label class="campo">
-              <span class="campo__etiqueta">Estado</span>
-              <select id="tarea-estado">
-                <option value="pendiente">Pendiente</option>
-                <option value="en curso">En curso</option>
-                <option value="en espera">En espera</option>
-                <option value="hecho">Hecho</option>
-              </select>
-            </label>
-          </div>
-
-          <label class="campo">
-            <span class="campo__etiqueta">Responsable</span>
-            <select id="tarea-responsable"></select>
-          </label>
-
-          <div class="campo-doble">
-            <label class="campo">
-              <span class="campo__etiqueta">Inicio</span>
-              <input type="datetime-local" id="tarea-inicio" step="300" required>
-            </label>
-            <label class="campo">
-              <span class="campo__etiqueta">Fin</span>
-              <input type="datetime-local" id="tarea-fin" step="300" required>
-            </label>
-          </div>
-
-          <label class="campo">
-            <span class="campo__etiqueta">Próximo seguimiento
-              <span class="campo__ayuda">(obligatorio si el estado es En espera)</span>
-            </span>
-            <input type="date" id="tarea-seguimiento">
-          </label>
-
-          <p id="tarea-mensaje" class="mensaje" role="alert" hidden></p>
-
-          <div class="dialogo__acciones">
-            <button type="button" id="tarea-eliminar" class="boton boton--peligro" hidden>Eliminar</button>
-            <button type="button" id="tarea-completar" class="boton boton--secundario" hidden>Marcar hecha</button>
-            <span class="dialogo__espacio"></span>
-            <button type="button" id="tarea-cancelar" class="boton boton--secundario">Cancelar</button>
-            <button type="submit" class="boton boton--primario">Crear tarea</button>
-          </div>
-        </form>
-      </dialog>
     </section>
 
     <section id="pendientes" class="seccion" aria-labelledby="titulo-pendientes" hidden>
-      <h2 id="titulo-pendientes">Pendientes</h2>
+      <div class="seccion__encabezado">
+        <h2 id="titulo-pendientes">Pendientes</h2>
+        <button id="pendientes-nueva" type="button" class="boton boton--primario">Nueva tarea</button>
+      </div>
+
+      <p class="texto-suave texto-chico">
+        Tareas sin horario o en espera. Desde acá les asignás fecha.
+      </p>
+
+      <p id="pendientes-mensaje" class="mensaje" role="alert" hidden></p>
+
+      <ul id="pendientes-lista" class="lista-tareas lista-tareas--tarjeta"></ul>
     </section>
 
     <section id="prospectos" class="seccion" aria-labelledby="titulo-prospectos" hidden>
@@ -145,6 +107,32 @@
             <div id="perfil-colores" class="paleta"></div>
           </fieldset>
 
+          <fieldset class="campo">
+            <legend class="campo__etiqueta">Avisos por Telegram</legend>
+            <label class="campo">
+              <span class="campo__etiqueta">Chat id</span>
+              <input type="text" id="perfil-telegram" name="telegram"
+                autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="30"
+                placeholder="Ej.: 123456789">
+              <span class="campo__ayuda">
+                Mandale <strong>/start</strong> al bot y pegá tu chat id. Podés verlo con
+                <strong>@userinfobot</strong>.
+              </span>
+            </label>
+            <label class="opcion-check">
+              <input type="checkbox" id="perfil-avisos-activo">
+              <span>Recibir avisos por Telegram</span>
+            </label>
+            <details class="ayuda-avisos">
+              <summary>Cómo obtener mi chat id</summary>
+              <p>
+                Abrí Telegram, buscá el bot de la agencia y mandale <strong>/start</strong>.
+                Después abrí <strong>@userinfobot</strong>, mandale <strong>/start</strong> y
+                copiá el número que te devuelve. Pegalo acá y guardá el perfil.
+              </p>
+            </details>
+          </fieldset>
+
           <div class="perfil__acciones">
             <button type="submit" class="boton boton--primario">Guardar</button>
           </div>
@@ -154,6 +142,121 @@
       </div>
     </section>
   </main>
+
+  <dialog id="dialogo-tarea" class="dialogo" aria-labelledby="titulo-dialogo-tarea">
+    <form id="formulario-tarea" class="formulario" novalidate>
+      <h2 id="titulo-dialogo-tarea">Nueva tarea</h2>
+
+      <label class="campo">
+        <span class="campo__etiqueta">Título</span>
+        <input type="text" id="tarea-titulo" maxlength="120" required>
+      </label>
+
+      <label class="campo">
+        <span class="campo__etiqueta">Descripción</span>
+        <textarea id="tarea-descripcion" rows="2"></textarea>
+      </label>
+
+      <div class="campo-doble">
+        <label class="campo">
+          <span class="campo__etiqueta">Área</span>
+          <select id="tarea-area">
+            <option value="prospección">Prospección</option>
+            <option value="clientes">Clientes</option>
+            <option value="Instagram">Instagram</option>
+            <option value="TikTok">TikTok</option>
+            <option value="sistema/web">Sistema / web</option>
+            <option value="administración">Administración</option>
+          </select>
+        </label>
+        <label class="campo">
+          <span class="campo__etiqueta">Estado</span>
+          <select id="tarea-estado">
+            <option value="pendiente">Pendiente</option>
+            <option value="en curso">En curso</option>
+            <option value="en espera">En espera</option>
+            <option value="hecho">Hecho</option>
+          </select>
+        </label>
+      </div>
+
+      <fieldset class="campo">
+        <legend class="campo__etiqueta">
+          Responsables <span class="campo__ayuda">(uno o dos)</span>
+        </legend>
+        <div id="tarea-responsables" class="responsables"></div>
+      </fieldset>
+
+      <div class="campo-doble">
+        <label class="campo">
+          <span class="campo__etiqueta">Inicio <span class="campo__ayuda">(opcional)</span></span>
+          <input type="datetime-local" id="tarea-inicio" step="300">
+        </label>
+        <label class="campo">
+          <span class="campo__etiqueta">Fin <span class="campo__ayuda">(opcional)</span></span>
+          <input type="datetime-local" id="tarea-fin" step="300">
+        </label>
+      </div>
+
+      <p class="campo-nota texto-suave texto-chico">
+        Si dejás los dos horarios vacíos, la tarea queda en Pendientes.
+      </p>
+
+      <fieldset class="campo">
+        <legend class="campo__etiqueta">Repetición</legend>
+        <label class="opcion-check">
+          <input type="checkbox" id="tarea-repetir">
+          <span>Repetir semanalmente</span>
+        </label>
+        <div id="tarea-repeticion" class="repeticion" hidden>
+          <fieldset class="campo">
+            <legend class="campo__etiqueta">Días</legend>
+            <div id="tarea-dias" class="dias-semana"></div>
+          </fieldset>
+          <label class="campo">
+            <span class="campo__etiqueta">Repetir hasta
+              <span class="campo__ayuda">(opcional)</span>
+            </span>
+            <input type="date" id="tarea-hasta">
+          </label>
+        </div>
+        <p id="tarea-repeticion-nota" class="campo-nota texto-suave texto-chico" hidden></p>
+      </fieldset>
+
+      <label class="campo">
+        <span class="campo__etiqueta">Próximo seguimiento
+          <span class="campo__ayuda">(obligatorio si el estado es En espera)</span>
+        </span>
+        <input type="date" id="tarea-seguimiento">
+      </label>
+
+      <p id="tarea-mensaje" class="mensaje" role="alert" hidden></p>
+
+      <div class="dialogo__acciones">
+        <button type="button" id="tarea-eliminar" class="boton boton--peligro" hidden>Eliminar</button>
+        <button type="button" id="tarea-completar" class="boton boton--secundario" hidden>Marcar hecha</button>
+        <span class="dialogo__espacio"></span>
+        <button type="button" id="tarea-cancelar" class="boton boton--secundario">Cancelar</button>
+        <button type="submit" class="boton boton--primario">Crear tarea</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="dialogo-alcance" class="dialogo dialogo--chico" aria-labelledby="titulo-dialogo-alcance">
+    <div class="formulario">
+      <h2 id="titulo-dialogo-alcance">Repetición</h2>
+      <p id="alcance-texto" class="texto-suave"></p>
+      <p class="texto-suave texto-chico">
+        Las tareas ya hechas no se modifican con “esta y las siguientes”.
+      </p>
+      <div class="dialogo__acciones">
+        <button type="button" id="alcance-cancelar" class="boton boton--secundario">Cancelar</button>
+        <span class="dialogo__espacio"></span>
+        <button type="button" id="alcance-esta" class="boton boton--secundario">Solo esta</button>
+        <button type="button" id="alcance-siguientes" class="boton boton--primario">Esta y las siguientes</button>
+      </div>
+    </div>
+  </dialog>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.js"></script>

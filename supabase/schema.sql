@@ -93,7 +93,8 @@ create table if not exists public.prospectos (
   notas text
 );
 
--- Permisos para el rol authenticated. RLS sigue limitando cada fila.
+-- Permisos para los roles authenticated y service_role. RLS sigue limitando
+-- cada fila para authenticated; service_role es el que usa la Edge Function.
 grant select, insert, update, delete on
   public.correos_permitidos,
   public.perfiles,
@@ -101,7 +102,7 @@ grant select, insert, update, delete on
   public.series,
   public.tareas,
   public.prospectos
-to authenticated;
+to authenticated, service_role;
 
 -- ---------------------------------------------------------------------------
 -- Control de correos permitidos

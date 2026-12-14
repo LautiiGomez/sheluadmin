@@ -63,6 +63,10 @@
     usuario.textContent = (sesion.user && sesion.user.email) || '';
     usuario.title = usuario.textContent;
 
+    if (Panel.tareas && typeof Panel.tareas.iniciar === 'function') {
+      Panel.tareas.iniciar(sesion);
+    }
+
     SECCIONES.forEach(function (nombre) {
       secciones[nombre] = document.getElementById(nombre);
       enlaces[nombre] = document.querySelector('.navegacion a[href="#' + nombre + '"]');
