@@ -80,11 +80,53 @@
     </section>
 
     <section id="prospectos" class="seccion" aria-labelledby="titulo-prospectos" hidden>
-      <h2 id="titulo-prospectos">Prospectos</h2>
+      <div class="seccion__encabezado">
+        <h2 id="titulo-prospectos">Prospectos</h2>
+        <button id="prospectos-nuevo" type="button" class="boton boton--primario">Nuevo prospecto</button>
+      </div>
+
+      <p class="texto-suave texto-chico">
+        Lista de prospectos con su estado y próximo seguimiento.
+      </p>
+
+      <p id="prospectos-mensaje" class="mensaje" role="status" aria-live="polite" hidden></p>
+
+      <ul id="prospectos-lista" class="lista-tareas lista-tareas--tarjeta"></ul>
     </section>
 
     <section id="resumen" class="seccion" aria-labelledby="titulo-resumen" hidden>
-      <h2 id="titulo-resumen">Resumen</h2>
+      <div class="seccion__encabezado">
+        <h2 id="titulo-resumen">Resumen</h2>
+        <div class="resumen__navegacion" role="group" aria-label="Semana">
+          <button id="resumen-anterior" type="button" class="boton boton--secundario boton--chico"
+            aria-label="Semana anterior">←</button>
+          <span id="resumen-semana" class="resumen__semana-texto" aria-live="polite"></span>
+          <button id="resumen-siguiente" type="button" class="boton boton--secundario boton--chico"
+            aria-label="Semana siguiente">→</button>
+        </div>
+      </div>
+
+      <p class="texto-suave texto-chico">
+        Tareas con inicio en la semana, por persona. Las horas se cuentan completas
+        para cada responsable.
+      </p>
+
+      <p id="resumen-mensaje" class="mensaje" role="alert" hidden></p>
+
+      <div class="tarjeta resumen">
+        <table class="resumen__tabla">
+          <thead>
+            <tr>
+              <th scope="col">Persona</th>
+              <th scope="col">Planificadas</th>
+              <th scope="col">Hechas</th>
+              <th scope="col">Vencidas</th>
+              <th scope="col">Horas</th>
+            </tr>
+          </thead>
+          <tbody id="resumen-cuerpo"></tbody>
+        </table>
+      </div>
     </section>
 
     <section id="perfil" class="seccion" aria-labelledby="titulo-perfil" hidden>
@@ -256,6 +298,59 @@
         <button type="button" id="alcance-siguientes" class="boton boton--primario">Esta y las siguientes</button>
       </div>
     </div>
+  </dialog>
+
+  <dialog id="dialogo-prospecto" class="dialogo" aria-labelledby="titulo-dialogo-prospecto">
+    <form id="formulario-prospecto" class="formulario" novalidate>
+      <h2 id="titulo-dialogo-prospecto">Nuevo prospecto</h2>
+
+      <label class="campo">
+        <span class="campo__etiqueta">Nombre</span>
+        <input type="text" id="prospecto-nombre" maxlength="120" required>
+      </label>
+
+      <div class="campo-doble">
+        <label class="campo">
+          <span class="campo__etiqueta">Contacto</span>
+          <input type="text" id="prospecto-contacto" maxlength="120">
+        </label>
+        <label class="campo">
+          <span class="campo__etiqueta">Estado</span>
+          <select id="prospecto-estado">
+            <option value="nuevo">Nuevo</option>
+            <option value="contactado">Contactado</option>
+            <option value="en conversación">En conversación</option>
+            <option value="propuesta">Propuesta</option>
+            <option value="ganado">Ganado</option>
+            <option value="perdido">Perdido</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="campo-doble">
+        <label class="campo">
+          <span class="campo__etiqueta">Responsable</span>
+          <select id="prospecto-responsable"></select>
+        </label>
+        <label class="campo">
+          <span class="campo__etiqueta">Próximo seguimiento</span>
+          <input type="date" id="prospecto-seguimiento">
+        </label>
+      </div>
+
+      <label class="campo">
+        <span class="campo__etiqueta">Notas</span>
+        <textarea id="prospecto-notas" rows="3"></textarea>
+      </label>
+
+      <p id="prospecto-mensaje" class="mensaje" role="alert" hidden></p>
+
+      <div class="dialogo__acciones">
+        <span class="dialogo__espacio"></span>
+        <button type="button" id="prospecto-cancelar" class="boton boton--secundario">Cancelar</button>
+        <button type="submit" class="boton boton--primario">Crear prospecto</button>
+      </div>
+    </form>
   </dialog>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>

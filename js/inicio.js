@@ -11,6 +11,15 @@
     hecho: 'Hecho'
   };
 
+  var ESTADOS_PROSPECTO = {
+    nuevo: 'Nuevo',
+    contactado: 'Contactado',
+    'en conversación': 'En conversación',
+    propuesta: 'Propuesta',
+    ganado: 'Ganado',
+    perdido: 'Perdido'
+  };
+
   var iniciado = false;
   var usuarioId = null;
   var mensaje;
@@ -67,7 +76,7 @@
   function badgeEstado(estado) {
     var badge = document.createElement('span');
     badge.className = 'estado estado--' + String(estado).replace(/\s+/g, '-');
-    badge.textContent = ESTADOS[estado] || estado;
+    badge.textContent = ESTADOS[estado] || ESTADOS_PROSPECTO[estado] || estado;
     return badge;
   }
 

@@ -728,6 +728,22 @@ fieldset.campo legend {
   flex: 0 0 auto;
 }
 
+.fila-tarea__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+}
+
+.fila-prospecto {
+  flex-wrap: wrap;
+}
+
+.fila-prospecto .fila-tarea__principal {
+  flex: 1 1 240px;
+}
+
 .boton--chico {
   padding: 7px 12px;
   font-size: 0.85rem;
@@ -777,6 +793,21 @@ fieldset.campo legend {
 .estado--hecho {
   background: var(--exito-suave);
   color: var(--exito);
+}
+
+.estado--propuesta {
+  background: #e3eefc;
+  color: var(--marca);
+}
+
+.estado--ganado {
+  background: var(--exito-suave);
+  color: var(--exito);
+}
+
+.estado--perdido {
+  background: var(--peligro-suave);
+  color: var(--peligro);
 }
 
 .lista-vacia {
@@ -995,6 +1026,153 @@ fieldset.campo legend {
 .perfil__acciones {
   display: flex;
   gap: 12px;
+}
+
+/* Resumen */
+
+.resumen__navegacion {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.resumen__semana-texto {
+  min-width: 200px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.resumen {
+  padding: 4px 20px;
+  overflow-x: auto;
+}
+
+.resumen__tabla {
+  width: 100%;
+  min-width: 520px;
+  border-collapse: collapse;
+}
+
+.resumen__tabla th,
+.resumen__tabla td {
+  padding: 12px 10px;
+  border-top: 1px solid var(--borde);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.resumen__tabla thead th {
+  padding-top: 16px;
+  padding-bottom: 8px;
+  border-top: 0;
+  color: var(--texto-suave);
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.resumen__tabla th:first-child,
+.resumen__tabla td:first-child {
+  text-align: left;
+}
+
+.resumen__persona {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.resumen__color {
+  flex: 0 0 auto;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.resumen__numero {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.resumen__numero--cero {
+  color: var(--texto-suave);
+  font-weight: 400;
+}
+
+.resumen__vencidas {
+  color: var(--peligro);
+  font-weight: 700;
+}
+
+.resumen__vencidas--cero {
+  color: var(--texto-suave);
+  font-weight: 400;
+}
+
+.resumen__vacio {
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+  text-align: left;
+}
+
+@media (max-width: 600px) {
+  .resumen {
+    padding: 4px 16px;
+    overflow: visible;
+  }
+
+  .resumen__tabla {
+    min-width: 0;
+  }
+
+  .resumen__tabla thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .resumen__tabla tbody tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px 18px;
+    padding: 12px 0;
+    border-top: 1px solid var(--borde);
+  }
+
+  .resumen__tabla tbody tr:first-child {
+    border-top: 0;
+  }
+
+  .resumen__tabla td {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 2px 0;
+    border-top: 0;
+    text-align: left;
+    white-space: normal;
+  }
+
+  .resumen__tabla td:first-child {
+    grid-column: 1 / -1;
+    padding: 0 0 6px;
+  }
+
+  .resumen__tabla td[data-etiqueta]::before {
+    content: attr(data-etiqueta);
+    color: var(--texto-suave);
+    font-size: 0.8rem;
+    font-weight: 400;
+  }
+
+  .resumen__semana-texto {
+    min-width: 0;
+    font-size: 0.9rem;
+  }
 }
 
 @media (max-width: 520px) {

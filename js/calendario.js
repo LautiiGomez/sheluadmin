@@ -63,7 +63,7 @@
         cliente.from('tareas').select('*'),
         cliente.from('series').select('*'),
         cliente.from('prospectos')
-          .select('id, nombre, contacto, estado, proximo_seguimiento, responsable')
+          .select('id, nombre, contacto, estado, proximo_seguimiento, responsable, notas')
       ]);
 
       resultados.forEach(function (resultado) {
@@ -612,7 +612,7 @@
     ocultarMensajeDialogo();
 
     tituloDialogo.textContent = tarea ? 'Editar tarea' : 'Nueva tarea';
-    campoTitulo.value = tarea ? (tarea.titulo || '') : '';
+    campoTitulo.value = tarea ? (tarea.titulo || '') : (opciones.titulo || '');
     campoDescripcion.value = tarea ? (tarea.descripcion || '') : '';
     campoArea.value = tarea ? tarea.area : AREA_INICIAL;
     campoEstado.value = tarea ? tarea.estado : 'pendiente';
