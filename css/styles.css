@@ -639,6 +639,97 @@ fieldset.campo legend {
   text-align: center;
 }
 
+/* Horas semanales del inicio */
+
+.inicio-horas {
+  margin-top: 16px;
+}
+
+.inicio-horas__contenedor {
+  overflow-x: auto;
+}
+
+.inicio-horas__tabla {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.inicio-horas__tabla thead tr,
+.inicio-horas__tabla tbody tr,
+.inicio-horas__tabla tfoot tr {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 13% 13%;
+  align-items: center;
+}
+
+.inicio-horas__tabla th,
+.inicio-horas__tabla td {
+  padding: 10px 12px;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.inicio-horas__tabla tbody tr {
+  border-top: 1px solid var(--borde);
+}
+
+.inicio-horas__tabla tbody tr:first-child {
+  border-top: 0;
+}
+
+.inicio-horas__tabla th:first-child,
+.inicio-horas__tabla td:first-child {
+  padding-left: 0;
+}
+
+.inicio-horas__tabla th:last-child,
+.inicio-horas__tabla td:last-child {
+  padding-right: 0;
+}
+
+.inicio-horas__tabla thead th {
+  padding-top: 0;
+  border-top: 0;
+  color: var(--texto-suave);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.inicio-horas__tabla thead th:first-child {
+  text-align: left;
+}
+
+.inicio-horas__tabla tbody th {
+  font-weight: 600;
+}
+
+.inicio-horas__tabla .inicio-horas__numero {
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.inicio-horas__vacio {
+  color: var(--texto-suave);
+}
+
+.inicio-horas__tabla tfoot th,
+.inicio-horas__tabla tfoot td {
+  font-weight: 700;
+}
+
+.inicio-horas__tabla tfoot tr {
+  margin-top: 16px;
+  border-radius: var(--radio-chico);
+  background: var(--fondo);
+}
+
+.inicio-horas__tabla tfoot th:first-child {
+  padding-left: 14px;
+}
+
 .lista-tareas {
   margin: 0;
   padding: 0;
@@ -1172,6 +1263,49 @@ fieldset.campo legend {
   .resumen__semana-texto {
     min-width: 0;
     font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .inicio-horas__contenedor {
+    overflow: visible;
+  }
+
+  .inicio-horas__tabla thead tr,
+  .inicio-horas__tabla tbody tr,
+  .inicio-horas__tabla tfoot tr {
+    grid-template-columns: 1fr 62px 62px;
+    gap: 0 10px;
+  }
+
+  .inicio-horas__tabla thead th {
+    padding: 0 0 10px;
+    border-top: 0;
+  }
+
+  .inicio-horas__tabla tbody tr,
+  .inicio-horas__tabla tfoot tr {
+    padding: 10px 0;
+    border-top: 1px solid var(--borde);
+  }
+
+  .inicio-horas__tabla tbody tr:first-child {
+    border-top: 0;
+  }
+
+  .inicio-horas__tabla tbody th,
+  .inicio-horas__tabla tbody td,
+  .inicio-horas__tabla tfoot th,
+  .inicio-horas__tabla tfoot td {
+    padding: 0;
+    border-top: 0;
+    background: none;
+    white-space: normal;
+  }
+
+  .inicio-horas__tabla tfoot tr {
+    margin: 16px 0 0;
+    border-top: 0;
   }
 }
 
